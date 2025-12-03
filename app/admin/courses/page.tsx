@@ -47,7 +47,7 @@ export default function AdminCoursesPage() {
   };
 
   const levelColors = {
-    Beginner: "bg-green-100 text-green-700 border-green-300",
+    Beginner: "bg-blue-100 text-blue-700 border-blue-300",
     Intermediate: "bg-blue-100 text-blue-700 border-blue-300", 
     Advanced: "bg-purple-100 text-purple-700 border-purple-300",
   };
@@ -120,8 +120,8 @@ export default function AdminCoursesPage() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center">
-                  <div className="p-2 bg-green-100 rounded-lg">
-                    <Badge className="h-6 w-6 text-green-600 bg-transparent border-0 p-0">B</Badge>
+                  <div className="p-2 bg-blue-100 rounded-lg">
+                    <Badge className="h-6 w-6 text-blue-600 bg-transparent border-0 p-0">B</Badge>
                   </div>
                   <div className="ml-4">
                     <p className="text-sm font-medium text-gray-600">Beginner</p>

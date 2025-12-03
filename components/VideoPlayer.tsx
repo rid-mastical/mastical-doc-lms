@@ -195,7 +195,7 @@ export default function VideoPlayer({
 
       {/* Completion Badge */}
       {isCompleted && (
-        <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+        <div className="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
           <CheckCircle className="h-4 w-4" />
           Completed
         </div>

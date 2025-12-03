@@ -56,7 +56,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-teal-50/20 to-blue-50">
+    <section className="py-20 bg-gradient-to-b from-background via-secondary/20 to-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -65,10 +65,10 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-blue-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
             Trusted by Medical Professionals
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Join thousands of doctors worldwide who are advancing their careers
             and improving patient outcomes with our courses.
           </p>
@@ -82,22 +82,22 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-gray-100"
+              className="bg-card p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-border"
             >
               <div className="flex items-center gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                  <Star key={i} className="h-5 w-5 fill-primary text-primary" />
                 ))}
               </div>
 
-              <Quote className="h-8 w-8 text-teal-200 mb-4" />
+              <Quote className="h-8 w-8 text-primary/40 mb-4" />
 
-              <p className="text-gray-700 mb-6 leading-relaxed">
+              <p className="text-foreground mb-6 leading-relaxed">
                 "{testimonial.text}"
               </p>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full overflow-hidden bg-blue-100">
+                <div className="w-12 h-12 rounded-full overflow-hidden bg-secondary">
                   <img
                     src={testimonial.image}
                     alt={testimonial.name}
@@ -105,9 +105,9 @@ export default function Testimonials() {
                   />
                 </div>
                 <div>
-                  <h4 className="font-bold text-blue-900">{testimonial.name}</h4>
-                  <p className="text-sm text-gray-600">{testimonial.specialty}</p>
-                  <p className="text-xs text-gray-500">{testimonial.location}</p>
+                  <h4 className="font-bold text-primary">{testimonial.name}</h4>
+                  <p className="text-sm text-muted-foreground">{testimonial.specialty}</p>
+                  <p className="text-xs text-muted-foreground">{testimonial.location}</p>
                 </div>
               </div>
             </motion.div>

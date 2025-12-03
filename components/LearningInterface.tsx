@@ -20,7 +20,7 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
   const [currentLesson, setCurrentLesson] = useState<CourseLesson | null>(null);
   const [currentModule, setCurrentModule] = useState<CourseModule | null>(null);
   const { getCourseProgress, getLessonProgress, setCurrentLesson: setCurrentLessonContext } = useEnrollment();
-  
+
   const courseProgress = getCourseProgress(course.id);
   const progressPercentage = courseProgress ? (courseProgress.completedLessons / courseProgress.totalLessons) * 100 : 0;
 
@@ -89,14 +89,14 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
   };
 
   const getModuleProgress = (module: CourseModule) => {
-    const completedLessons = module.lessons.filter(lesson => 
+    const completedLessons = module.lessons.filter(lesson =>
       getLessonProgress(course.id, lesson.id)?.completed
     ).length;
     return (completedLessons / module.lessons.length) * 100;
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 via-teal-50/20 to-white pt-24 pb-16">
+    <div className="min-h-screen bg-gradient-to-b from-secondary via-background/20 to-background pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -108,13 +108,13 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
               </Button>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-blue-900">{course.title}</h1>
-              <p className="text-gray-600">Learning Dashboard</p>
+              <h1 className="text-2xl font-bold text-primary">{course.title}</h1>
+              <p className="text-muted-foreground">Learning Dashboard</p>
             </div>
           </div>
           <div className="text-right">
-            <div className="text-sm text-gray-500">Overall Progress</div>
-            <div className="text-2xl font-bold text-blue-600">{Math.round(progressPercentage)}%</div>
+            <div className="text-sm text-muted-foreground">Overall Progress</div>
+            <div className="text-2xl font-bold text-primary">{Math.round(progressPercentage)}%</div>
             <ProgressBar value={progressPercentage} className="w-32 mt-1" />
           </div>
         </div>
@@ -132,12 +132,12 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <div>
-                        <CardTitle className="text-xl text-blue-900">{currentLesson.title}</CardTitle>
-                        <p className="text-gray-600 mt-1">{currentLesson.description}</p>
+                        <CardTitle className="text-xl text-primary">{currentLesson.title}</CardTitle>
+                        <p className="text-muted-foreground mt-1">{currentLesson.description}</p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-gray-500" />
-                        <span className="text-sm text-gray-500">{currentLesson.duration}</span>
+                        <Clock className="h-4 w-4 text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground">{currentLesson.duration}</span>
                       </div>
                     </div>
                   </CardHeader>
@@ -161,7 +161,7 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
                       // Logic for previous lesson
                       const currentModuleIndex = course.curriculum.findIndex(m => m.id === currentModule?.id);
                       const currentLessonIndex = currentModule?.lessons.findIndex(l => l.id === currentLesson.id) ?? -1;
-                      
+
                       if (currentLessonIndex > 0 && currentModule) {
                         const prevLesson = currentModule.lessons[currentLessonIndex - 1];
                         selectLesson(prevLesson, currentModule);
@@ -172,7 +172,7 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
                       }
                     }}
                     disabled={
-                      currentModule?.id === course.curriculum[0].id && 
+                      currentModule?.id === course.curriculum[0].id &&
                       currentLesson?.id === course.curriculum[0].lessons[0].id
                     }
                   >
@@ -192,8 +192,8 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
                 </div>
               </motion.div>
             ) : (
-              <div className="flex items-center justify-center h-96 bg-gray-100 rounded-lg">
-                <p className="text-gray-500">Select a lesson to start learning</p>
+              <div className="flex items-center justify-center h-96 bg-muted rounded-lg">
+                <p className="text-muted-foreground">Select a lesson to start learning</p>
               </div>
             )}
           </div>
@@ -202,11 +202,11 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
           <div className="lg:col-span-1">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg text-blue-900 flex items-center gap-2">
+                <CardTitle className="text-lg text-primary flex items-center gap-2">
                   <BookOpen className="h-5 w-5" />
                   Course Content
                 </CardTitle>
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-muted-foreground">
                   {courseProgress?.completedLessons || 0} of {courseProgress?.totalLessons || course.totalLectures} lessons completed
                 </div>
               </CardHeader>
@@ -214,44 +214,43 @@ export default function LearningInterface({ course }: LearningInterfaceProps) {
                 <div className="max-h-96 overflow-y-auto">
                   {course.curriculum.map((module, moduleIndex) => {
                     const moduleProgress = getModuleProgress(module);
-                    
+
                     return (
-                      <div key={module.id} className="border-b border-gray-100 last:border-b-0">
-                        <div className="p-4 bg-gray-50">
-                          <h4 className="font-semibold text-sm text-gray-800 mb-2">
+                      <div key={module.id} className="border-b border-border last:border-b-0">
+                        <div className="p-4 bg-muted">
+                          <h4 className="font-semibold text-sm text-foreground mb-2">
                             Module {moduleIndex + 1}: {module.title}
                           </h4>
                           <ProgressBar value={moduleProgress} className="h-2" />
-                          <p className="text-xs text-gray-600 mt-1">
+                          <p className="text-xs text-muted-foreground mt-1">
                             {Math.round(moduleProgress)}% complete
                           </p>
                         </div>
-                        <div className="divide-y divide-gray-100">
+                        <div className="divide-y divide-border">
                           {module.lessons.map((lesson, lessonIndex) => {
                             const status = getLessonStatus(lesson);
                             const isActive = currentLesson?.id === lesson.id;
-                            
+
                             return (
                               <button
                                 key={lesson.id}
                                 onClick={() => selectLesson(lesson, module)}
-                                className={`w-full text-left p-3 hover:bg-blue-50 transition-colors ${
-                                  isActive ? 'bg-blue-100 border-r-4 border-blue-600' : ''
-                                }`}
+                                className={`w-full text-left p-3 hover:bg-secondary transition-colors ${isActive ? 'bg-secondary border-r-4 border-primary' : ''
+                                  }`}
                               >
                                 <div className="flex items-center gap-3">
                                   {status === 'completed' ? (
-                                    <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
+                                    <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
                                   ) : status === 'in-progress' ? (
-                                    <Loader className="h-4 w-4 text-blue-500 flex-shrink-0" />
+                                    <Loader className="h-4 w-4 text-primary flex-shrink-0" />
                                   ) : (
-                                    <PlayCircle className="h-4 w-4 text-gray-400 flex-shrink-0" />
+                                    <PlayCircle className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                   )}
                                   <div className="flex-1 min-w-0">
-                                    <h5 className="text-sm font-medium text-gray-800 truncate">
+                                    <h5 className="text-sm font-medium text-foreground truncate">
                                       {lessonIndex + 1}. {lesson.title}
                                     </h5>
-                                    <p className="text-xs text-gray-500">{lesson.duration}</p>
+                                    <p className="text-xs text-muted-foreground">{lesson.duration}</p>
                                   </div>
                                 </div>
                                 {lesson.isPreview && (

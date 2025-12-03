@@ -25,8 +25,8 @@ export default function AdminDashboard() {
       title: "Total Students",
       value: totalStudents.toLocaleString(),
       icon: Users,
-      color: "bg-green-500",
-      bgColor: "bg-green-50",
+      color: "bg-blue-500",
+      bgColor: "bg-blue-50",
     },
     {
       title: "Average Rating",
