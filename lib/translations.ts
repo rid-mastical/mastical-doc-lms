@@ -123,6 +123,7 @@ export const translations: Record<Language, Translations> = {
   es: {
     home: "Inicio",
     courses: "Cursos",
+    forums: "Foros",
     about: "Acerca de",
     contact: "Contacto",
     getStarted: "Comenzar",
@@ -181,6 +182,7 @@ export const translations: Record<Language, Translations> = {
   fr: {
     home: "Accueil",
     courses: "Cours",
+    forums: "Forums",
     about: "À propos",
     contact: "Contact",
     getStarted: "Commencer",
@@ -239,6 +241,7 @@ export const translations: Record<Language, Translations> = {
   de: {
     home: "Startseite",
     courses: "Kurse",
+    forums: "Foren",
     about: "Über uns",
     contact: "Kontakt",
     getStarted: "Jetzt starten",
@@ -297,6 +300,7 @@ export const translations: Record<Language, Translations> = {
   hi: {
     home: "होम",
     courses: "कोर्स",
+    forums: "फ़ोरम",
     about: "हमारे बारे में",
     contact: "संपर्क",
     getStarted: "शुरू करें",
@@ -355,6 +359,7 @@ export const translations: Record<Language, Translations> = {
   bg: {
     home: "Начало",
     courses: "Курсове",
+    forums: "Форуми",
     about: "За нас",
     contact: "Контакт",
     getStarted: "Започнете",
@@ -413,6 +418,7 @@ export const translations: Record<Language, Translations> = {
   hu: {
     home: "Kezdőlap",
     courses: "Tanfolyamok",
+    forums: "Fórumok",
     about: "Rólunk",
     contact: "Kapcsolat",
     getStarted: "Kezdés",
@@ -471,6 +477,7 @@ export const translations: Record<Language, Translations> = {
   pt: {
     home: "Início",
     courses: "Cursos",
+    forums: "Fóruns",
     about: "Sobre",
     contact: "Contato",
     getStarted: "Começar",
@@ -529,6 +536,7 @@ export const translations: Record<Language, Translations> = {
   ro: {
     home: "Acasă",
     courses: "Cursuri",
+    forums: "Forumuri",
     about: "Despre",
     contact: "Contact",
     getStarted: "Începe",
@@ -587,6 +595,7 @@ export const translations: Record<Language, Translations> = {
   ru: {
     home: "Главная",
     courses: "Курсы",
+    forums: "Форумы",
     about: "О нас",
     contact: "Контакты",
     getStarted: "Начать",

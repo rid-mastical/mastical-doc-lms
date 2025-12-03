@@ -43,7 +43,8 @@ export default function AddCourseModal({ isOpen, onClose, onAdd }: AddCourseModa
         id: "lesson-1-1",
         title: "",
         duration: "",
-        isPreview: false
+        isPreview: false,
+        videoUrl: ""
       }]
     }],
     tags: [""],
@@ -125,7 +126,7 @@ export default function AddCourseModal({ isOpen, onClose, onAdd }: AddCourseModa
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     const courseData = {
@@ -142,7 +143,7 @@ export default function AddCourseModal({ isOpen, onClose, onAdd }: AddCourseModa
     };
 
     onAdd(courseData);
-    
+
     // Reset form
     setFormData({
       title: "",
@@ -169,7 +170,8 @@ export default function AddCourseModal({ isOpen, onClose, onAdd }: AddCourseModa
           id: "lesson-1-1",
           title: "",
           duration: "",
-          isPreview: false
+          isPreview: false,
+          videoUrl: ""
         }]
       }],
       tags: [""],
@@ -195,7 +197,7 @@ export default function AddCourseModal({ isOpen, onClose, onAdd }: AddCourseModa
               <X className="h-4 w-4" />
             </Button>
           </CardHeader>
-          
+
           <CardContent className="p-6">
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Basic Information */}
